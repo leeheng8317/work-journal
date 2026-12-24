@@ -1,4 +1,4 @@
-const VERSION='2.8';
+const VERSION='2.9';
 const SCOPE=self.registration.scope;
 const PREFIX='work-journal-shell:'+SCOPE+':';
 const CACHE=PREFIX+VERSION;
