@@ -57,4 +57,50 @@
 #updateBanner{position:fixed;z-index:1000;top:env(safe-area-inset-top,0px);left:8px;right:8px;padding:10px 12px;background:#1768c4;color:white;border-radius:10px;display:flex;align-items:center;gap:10px;justify-content:space-between;box-shadow:0 3px 12px #0003}#updateBanner[hidden],#updatePanel [hidden]{display:none!important}#updateBanner button{background:white;color:#1768c4;flex-shrink:0} @media print{#updateBanner,#updatePanel{display:none!important}}
 @media screen{#di>.daily-entry:nth-child(odd),#dn>.daily-entry:nth-child(odd){background:#f3f4f6}#di>.daily-entry:nth-child(even),#dn>.daily-entry:nth-child(even){background:#eaf1f9}}
 @media screen and (prefers-color-scheme:dark){#di>.daily-entry:nth-child(odd),#dn>.daily-entry:nth-child(odd){background:#202c3d}#di>.daily-entry:nth-child(even),#dn>.daily-entry:nth-child(even){background:#253951}}
-@media print{.daily-paper,.print-only{zoom:.75;width:133.333333%}.print-page{min-height:358mm}.print-page:last-child{min-height:358mm}}
+/* V2.11: keep full printable width; scale typography and spacing, not the page. */
+@media print{
+ .daily-paper,.print-only{width:100%;max-width:none;zoom:1}
+ .daily-paper{font-size:9pt;line-height:1.35}
+ .daily-paper>h1{display:block;width:100%;text-align:center!important;font-size:22pt;font-weight:700;margin:0 0 4mm}
+ .daily-paper h2{font-size:10.8pt;padding:1.4mm 2.8mm;margin-top:3.6mm}
+ .daily-paper h3{font-size:11.5pt}
+ .daily-paper .daily-meta{font-size:9pt;margin-bottom:3.6mm}
+ .daily-paper .daily-group,.daily-paper .daily-note{padding:2.25mm}
+ .daily-paper .daily-task{margin:1.8mm 0;column-gap:3.6mm}
+ .daily-paper .daily-text{font-size:9.9pt}
+ .daily-paper .daily-task>.daily-text{font-size:inherit}
+ .daily-paper .daily-state,.daily-paper .daily-task .daily-state,.ship-table .daily-state{font-size:8.1pt}
+ .daily-paper .ship-table td{font-size:9pt;padding:.63mm .9mm}
+ .daily-paper .daily-note .daily-images img{max-height:39.6mm}
+ .print-page{min-height:269mm}
+ .print-page h1{font-size:22pt}
+ .print-page h2{font-size:14.4pt}
+ .print-period{font-size:9pt}.print-filters{font-size:8.1pt}
+ .print-count h3{font-size:10.8pt}.print-count{font-size:9pt;padding:3.6mm}
+ .print-records{font-size:8.1pt}.print-records th,.print-records td{padding:1.35mm}
+ .print-records tbody tr{height:19.8mm}
+ .pr-date,.pr-class,.pr-meta{font-size:7.2pt}
+}
+
+/* V2.12: daily report hierarchy; work-record report unchanged. */
+@media print {
+ @page dailyLandscape { size:A4 landscape; margin:7mm 12mm 10mm; }
+ .daily-paper>h1 {font-size:16pt;margin:0 0 2mm;line-height:1.2}
+ .daily-paper .daily-meta {margin-bottom:1.5mm}
+ .daily-paper>h2 {border:1.2pt solid #333;background:#eee;margin-top:2mm;padding:1mm 2mm;line-height:1.2}
+ .daily-paper .daily-group>h3 {font-size:10.5pt;font-weight:700;margin:0 0 .7mm;line-height:1.3}
+ .daily-paper .daily-note-copy>h3 {font-size:9.9pt;font-weight:700;margin:0 0 .7mm;line-height:1.35}
+ .daily-paper .daily-group,.daily-paper .daily-note {padding:1.5mm 2.25mm}
+ .daily-paper .daily-task {margin:1mm 0}
+}
+
+/* V2.13: join adjacent daily report sections, sharing one border. */
+.daily-paper > .daily-group + h2 {margin-top:0;border-top:0;}
+@media print { .daily-paper > .daily-group + h2 {margin-top:0;border-top:0;} .daily-paper > .daily-group:has(+ h2) {border-bottom:1.2pt solid #333;} }
+
+/* V2.15: short markers aligned with the first title line only. */
+.daily-paper .daily-task,.daily-paper .ship-table td.ship-customer {border-left:0;position:relative;padding-left:2mm;}
+.daily-paper .daily-task-label {position:relative;}
+.daily-paper .daily-task-label::before,.daily-paper .ship-table td.ship-customer::before {content:"";position:absolute;width:0;height:1em;border-left:2px solid #555555;top:.2em;left:-2mm;}
+.daily-paper .ship-table td.ship-customer::before {left:0;top:.35em;}
+@media print {.daily-paper .daily-task-label::before,.daily-paper .ship-table td.ship-customer::before {border-left:1.5pt solid #555555;}}
