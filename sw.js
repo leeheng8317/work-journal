@@ -1,8 +1,8 @@
-const VERSION='2.9';
+const VERSION='2.10';
 const SCOPE=self.registration.scope;
 const PREFIX='work-journal-shell:'+SCOPE+':';
 const CACHE=PREFIX+VERSION;
-const FILES=['./','./index.html','./style.css','./app.js','./daily.js','./update.js','./manifest.json','./icon-192.png','./icon-512.png'];
+const FILES=['./','./index.html','./style.css','./app.js','./daily.js','./update.js','./word.js','./manifest.json','./icon-192.png','./icon-512.png'];
 const URLS=FILES.map(f=>new URL(f,SCOPE).href);
 self.addEventListener('install',e=>e.waitUntil((async()=>{
   const c=await caches.open(CACHE);

@@ -1,6 +1,6 @@
 'use strict';
 (()=>{
- const version='2.9'; let reg, checking=false, applying=false, pending=false, message='尚未檢查', hadController=!!navigator.serviceWorker?.controller;
+ const version='2.10'; let reg, checking=false, applying=false, pending=false, message='尚未檢查', hadController=!!navigator.serviceWorker?.controller;
  const supported='serviceWorker' in navigator && location.protocol!=='file:';
  const banner=document.createElement('aside'); banner.id='updateBanner'; banner.hidden=true;
  banner.innerHTML='<span id="updateNotice"></span><button id="updateApply">立即更新</button>';
